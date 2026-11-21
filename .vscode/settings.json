@@ -5,5 +5,11 @@
     "**/.sf": true,
     "**/.sfdx": true
   },
-  "xml.preferences.showSchemaDocumentationType": "none"
+  "xml.preferences.showSchemaDocumentationType": "none",
+  "salesforce.agentforceVibesAutocomplete.enableAutocompletionsByFileType": {
+    "apex": true,
+    "javascript": true,
+    "css": true,
+    "html": true
+  }
 }

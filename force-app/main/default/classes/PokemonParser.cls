@@ -31,7 +31,9 @@ public class PokemonParser {
         List<Object> types = (List<Object>)responseMap.get('types');
         Map<String, Object> typeInfo = (Map<String, Object>)types.get(0);
         Map<String, Object> type = (Map<String, Object>)typeInfo.get('type');
-        return (String)type.get('name'); 
+        String typeName = (String)type.get('name');
+        
+        return typeName;
     }
     
 }

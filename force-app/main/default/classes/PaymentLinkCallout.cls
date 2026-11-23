@@ -1,10 +1,10 @@
 public with sharing class PaymentLinkCallout {
     public final static String MOCK_ENDPOINT = 'https://735ef563-176d-431c-85ce-2cc07056ef03.mock.pstmn.io/payments/link';
-    public final static String GET_METHOD = 'GET';
 
     public String generateLink(Contact contact) {
+        
         HttpRequest request = new HttpRequest();
-        request.setMethod(GET_METHOD);
+        request.setMethod('GET');
         request.setEndpoint(MOCK_ENDPOINT);
 
         Http http = new Http();

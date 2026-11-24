@@ -1,7 +1,7 @@
 public class ContactService {
     
     
-    public static void enqueuePaymentLinkGeneration(Set<Id> contactIds){
+    /*public static void enqueuePaymentLinkGeneration(Set<Id> contactIds){
         AsyncOptions options = new AsyncOptions();
         options.MaximumQueueableStackDepth = 3;
         
@@ -9,7 +9,7 @@ public class ContactService {
         System.debug('Job ID: ' + jobId);
     }
     
-    /*public Contact createContact(String jsonString){
+    public Contact createContact(String jsonString){
 
 ContactInfo parser = (ContactInfo)JSON.deserialize(jsonString, ContactInfo.class);
 return new Contact(LastName = parser.fullName, Email = parser.email, MailingCity = parser.address.city);

@@ -1,5 +1,5 @@
 public with sharing class PaymentLinkCallout {
-    public final static String MOCK_ENDPOINT = 'https://735ef563-176d-431c-85ce-2cc07056ef03.mock.pstmn.io/payments/link';
+    /*public final static String MOCK_ENDPOINT = 'https://735ef563-176d-431c-85ce-2cc07056ef03.mock.pstmn.io/payments/link';
 
     public String generateLink(Contact contact) {
         
@@ -15,5 +15,5 @@ public with sharing class PaymentLinkCallout {
         String paymentLink = (String) parsedPayer.get('link');
 
         return paymentLink;
-    }
+    }*/
 }

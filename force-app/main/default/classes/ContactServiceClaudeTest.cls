@@ -12,11 +12,13 @@ private with sharing class ContactServiceClaudeTest {
         ContactServiceClaude.createContactsForAccount(acc.Id, 200);
         Test.stopTest();
 
-        List<Contact> contacts= [SELECT Id,LastName from Contact WHERE AccountId = :acc.Id];
+        List<Contact> contactList= [SELECT Id,LastName from Contact WHERE AccountId = :acc.Id];
 
-        Assert.areEqual(expectedSize, contacts.size(), 'The List size should be 200');
+        Assert.areEqual(expectedSize, contactList.size(), 'The List size should be 200');
         //make sure to check a field value not just the list size
-        Assert.isTrue(contacts[199].LastName.contains('200'));
+        List<Contact> contacts= [SELECT Id,LastName from Contact WHERE AccountId = :acc.Id
+                                    AND LastName LIKE '%200%'];
+        Assert.isFalse(contacts.isEmpty(), 'The List shoud not be Empty');
     }
 
     @isTest
@@ -93,6 +95,26 @@ private with sharing class ContactServiceClaudeTest {
         List<Contact> con = [SELECT Id, LastName FROM Contact WHERE AccountId = :acc.Id];
 
         Assert.areEqual(1, con.size(), 'Inserted Contact must be only 1');
-        Assert.isTrue(con[0].LastName.contains('1'), 'Last Name should contain 1');
+        Assert.isTrue(con[0].LastName == 'Number 1', 'Last Name should be Number 1');
+    }
+
+    //testing partial insert method
+    @isTest
+    static void testInsertWithPartialSuccess(){
+
+        List<Contact> contactList = new List<Contact>();
+        contactList.add(new Contact(LastName='Joe', Email='ABC1@gmail.com'));
+        contactList.add(new Contact(LastName='Layla', Email='ABC2@gmail.com'));
+        contactList.add(new Contact(LastName='Belal', Email='ABC3@gmail.com'));
+        contactList.add(new Contact(FirstName='Adam', Email='ABC4@gmail.com'));
+
+        Test.startTest();
+        Map<String, Integer> failedAndInsertedContactsCount = ContactServiceClaude.insertWithPartialSuccess(contactList);
+        Test.stopTest();
+
+        List<Contact> contacts = [SELECT Id FROM Contact];
+        Assert.areEqual(3, failedAndInsertedContactsCount.get('success'), 'The success count should be 3');
+        Assert.areEqual(1, failedAndInsertedContactsCount.get('failure'), 'The failed records should be 1');
+        Assert.isTrue(contacts.size() == 3);
     }
 }

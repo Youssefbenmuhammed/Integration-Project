@@ -115,6 +115,6 @@ private with sharing class ContactServiceClaudeTest {
         List<Contact> contacts = [SELECT Id FROM Contact];
         Assert.areEqual(3, failedAndInsertedContactsCount.get('success'), 'The success count should be 3');
         Assert.areEqual(1, failedAndInsertedContactsCount.get('failure'), 'The failed records should be 1');
-        Assert.isTrue(contacts.size() == 3);
+        Assert.areEqual(3, contacts.size(), 'Only the 3 valid contacts should be saved');
     }
 }

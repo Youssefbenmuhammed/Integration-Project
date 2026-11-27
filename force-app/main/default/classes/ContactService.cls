@@ -1,15 +1,19 @@
 public class ContactService {
     
     
-    /*public static void enqueuePaymentLinkGeneration(Set<Id> contactIds){
+    public static void enqueuePaymentLinkGeneration(Set<Id> contactIds){
         AsyncOptions options = new AsyncOptions();
         options.MaximumQueueableStackDepth = 3;
         
         String jobId = System.enqueueJob(new PaymentLinkQueueable(contactIds), options);
         System.debug('Job ID: ' + jobId);
     }
+
+    public static void updatePossibleDupContactDescription(Set<Id> ids){
+        
+    }
     
-    public Contact createContact(String jsonString){
+   public Contact createContact(String jsonString){
 
 ContactInfo parser = (ContactInfo)JSON.deserialize(jsonString, ContactInfo.class);
 return new Contact(LastName = parser.fullName, Email = parser.email, MailingCity = parser.address.city);
@@ -25,5 +29,5 @@ public Address address;
 public class Address{
 public String city;
 public String state;
-}*/
+}
 }

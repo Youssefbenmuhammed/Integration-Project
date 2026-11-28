@@ -28,7 +28,6 @@ private with sharing class AccountDmlServiceTest {
             Assert.isTrue(e.getMessage().contains('Account name cannot be null or empty'), 'Expected exception message to contain "Account name cannot be null or empty".');
         }
 
-        // enhanced this by making sure no partial inserts happen when a blank name is provided.
         List<Account> createdAccounts = [SELECT Id, Name FROM Account WHERE Name IN :accountNames];
         Assert.areEqual(0, createdAccounts.size(), 'No accounts should be created when a blank name is provided.');
         Test.stopTest();
@@ -67,7 +66,6 @@ private with sharing class AccountDmlServiceTest {
 
         List<Account> updatedAccounts = [SELECT Id, Type FROM Account WHERE Id IN :accountIds];
 
-        //used isFalse and made sure the assert statements are in good orders
         Assert.isFalse(updatedAccounts.isEmpty(), 'Inserted accounts should not be empty after update.');
         Assert.areEqual(accountIds.size(), updatedAccounts.size(), 'The number of updated accounts should match the input Ids set size.');
 

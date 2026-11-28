@@ -1,7 +1,7 @@
 public class ContactService {
     
     
-    public static void enqueuePaymentLinkGeneration(Set<Id> contactIds){
+    /*public static void enqueuePaymentLinkGeneration(Set<Id> contactIds){
         AsyncOptions options = new AsyncOptions();
         options.MaximumQueueableStackDepth = 3;
         
@@ -29,5 +29,5 @@ public Address address;
 public class Address{
 public String city;
 public String state;
-}
+}*/
 }

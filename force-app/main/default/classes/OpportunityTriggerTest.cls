@@ -84,4 +84,5 @@ private with sharing class OpportunityTriggerTest {
         Assert.isTrue(emptyTaskList.isEmpty(), 'No task should be created for the related Opportunities');
         Assert.areEqual(40, closedLostOpps.size(), 'Closed lost opportunities should be 40');
     }
+
 }

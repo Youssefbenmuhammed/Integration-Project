@@ -23,6 +23,7 @@ public with sharing class ContactServiceClaude {
         insert contacts;
         return contacts;
     }
+
     // Inserts what it can and reports how many succeeded and failed.
     public static Map<String, Integer> insertWithPartialSuccess(List<Contact> contacts) {
         Integer successCount = 0;

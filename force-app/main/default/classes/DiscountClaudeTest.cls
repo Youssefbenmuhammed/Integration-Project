@@ -88,4 +88,6 @@ private with sharing class DiscountClaudeTest {
         
         Assert.areEqual(expectedDiscount, discountAmount, 'Discount Amount should be 50');
     }
+
+    
 }

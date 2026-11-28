@@ -8,7 +8,9 @@ public with sharing class ContactTriggerHandler {
                 contactIds.add(contact.Id);
             }
         }
-        ContactService.enqueueStripeCustomerCreation(contactIds);
+        if(!contactIds.isEmpty()){
+            ContactService.enqueueStripeCustomerCreation(contactIds);
+        }
     }
 
 

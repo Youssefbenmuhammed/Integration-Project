@@ -12,7 +12,12 @@ public with sharing class StripeCustomerServiceProj {
         HttpResponse response = http.send(request);
         Map<String, Object> responseMap = (Map<String, Object>) JSON.deserializeUntyped(response.getBody());
         String customerId = (String) responseMap.get('id');
-        Logger.debug('Customer creation status: ', response.getBody());
+        if(customerId == null){
+            Logger.ERROR('Failed to create Stripe customer. Response: ' + response.getBody());
+            Logger.saveLog();
+            return null;
+        }
+        Logger.debug('Customer created successfully: ' + customerId + ' Full response: ' + response.getBody());
         Logger.saveLog();
         return customerId;
     }

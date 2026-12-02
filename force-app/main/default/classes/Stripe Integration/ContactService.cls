@@ -1,7 +1,7 @@
 public class ContactService {
     
     public static void enqueueStripeCustomerCreation(Set<Id> contactIds){
-        //got the setting asyncoptions info from claude :)
+        //got the setting asyncoptions info from claude because testing kept failing :)
         AsyncOptions options = new AsyncOptions();
         options.MaximumQueueableStackDepth = 3;
         

@@ -49,7 +49,7 @@
                             setFieldsForSyncedContacts(contact, customerId);
                             Logger.debug('Stripe customer created for contact with Id ' + contact.Id + '. Stripe Customer ID: ' + customerId);
                     } catch(Exception e){
-                        markAsFailed(contact, e.getMessage());
+                        markContactAsFailed(contact, e.getMessage());
                     }
                 } 
             }
@@ -63,7 +63,7 @@
             contact.Stripe_Sync_Error__c = '';
         }
         
-        private void markAsFailed(Contact contact, String errorMessage){
+        private void markContactAsFailed(Contact contact, String errorMessage){
             contact.stripe_Sync_Status__c = 'Failed';
             contact.Stripe_Sync_Error__c = errorMessage;
             

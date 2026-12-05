@@ -1,6 +1,11 @@
 public with sharing class ContactTriggerHandler {
 
+    public static Boolean bypassTrigger = false;
+
     public static void afterInsertHandler(List<Contact> newRecords){
+        if(bypassTrigger){
+            return;
+        }
         Set<Id> contactIds = new Set<Id>();
         
         for(Contact contact : newRecords){

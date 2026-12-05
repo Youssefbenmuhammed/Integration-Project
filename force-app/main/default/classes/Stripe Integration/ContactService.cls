@@ -1,11 +1,11 @@
 public class ContactService {
     
     public static void enqueueStripeCustomerCreation(Set<Id> contactIds){
-        //got the setting asyncoptions info from claude because testing kept failing :)
+        /*got the setting asyncoptions info from claude because testing kept failing :)
         AsyncOptions options = new AsyncOptions();
-        options.MaximumQueueableStackDepth = 3;
+        options.MaximumQueueableStackDepth = 3;*/
         
-        String jobId = System.enqueueJob(new StripeQueueable(contactIds), options);
+        String jobId = System.enqueueJob(new StripeQueueable(contactIds));
         Logger.debug('Job ID: ' + jobId);
         Logger.saveLog();
     }

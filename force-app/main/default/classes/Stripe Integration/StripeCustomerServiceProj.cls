@@ -1,5 +1,4 @@
 public with sharing class StripeCustomerServiceProj {
-    public class StripeServiceException extends Exception{}
 
     public String createStripeCustomer(String name, String email){
 

@@ -85,7 +85,8 @@ private class StripeInvoiceCreationQueueableTest {
         insert invoice;
         Test.stopTest();
 
-        Invoice__c updatedInvoice = [SELECT Id, Status__c, Stripe_Invoice_Id__c, Invoice_Item_Created__c,Stripe_Payment_Link__c, Stripe_Sync_Error__c FROM Invoice__c WHERE Id = :invoice.Id LIMIT 1];
+        Invoice__c updatedInvoice = [SELECT Id, Status__c, Stripe_Invoice_Id__c, Invoice_Item_Created__c,Stripe_Payment_Link__c, Stripe_Sync_Error__c FROM Invoice__c
+                                        WHERE Id = :invoice.Id LIMIT 1];
         Assert.areEqual('Failed', updatedInvoice.Status__c, 'Invoice should be marked Failed');
         Assert.isNull(updatedInvoice.Stripe_Invoice_Id__c, 'Invoice ID should not be set');
         Assert.isFalse(updatedInvoice.Invoice_Item_Created__c, 'Invoice item should not be created');

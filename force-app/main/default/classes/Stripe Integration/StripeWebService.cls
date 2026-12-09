@@ -29,17 +29,17 @@ global without sharing class StripeWebService {
             Integer paidAt = (Integer)paymentDateInformation.get('paid_at');
             Datetime paymentDate = Datetime.newInstanceGmt(1970, 1, 1, 0, 0, 0).addSeconds(paidAt);
             String invoiceId = (String)paymentInformation.get('id');
-            Invoice__c paidInvoice = [SELECT Id, Stripe_Invoice_Id__c, Status__c FROM Invoice__c WHERE Stripe_Invoice_Id__c = :invoiceId WITH SYSTEM_MODE LIMIT 1 ];
-            if(paidInvoice == null){
+            try{
+                Invoice__c paidInvoice = [SELECT Id, Stripe_Invoice_Id__c, Status__c FROM Invoice__c WHERE Stripe_Invoice_Id__c = :invoiceId WITH SYSTEM_MODE LIMIT 1 ];
+                if(paidInvoice.Status__c != 'Paid'){
+                    paidInvoice.Payment_Date__c = paymentDate;
+                    paidInvoice.Status__c = 'Paid';
+                    update as system paidInvoice;
+                }
+            } catch(Exception e){
                 RestContext.response.statusCode = 400;
                 RestContext.response.responseBody = Blob.valueOf('No invoice found with Stripe Invoice Id: ' + invoiceId);
-                Logger.Error('No invoice found with Stripe Invoice Id: ' + invoiceId);
-                return;
-            }
-            if(paidInvoice.Status__c != 'Paid'){
-                paidInvoice.Payment_Date__c = paymentDate;
-                paidInvoice.Status__c = 'Paid';
-                update as system paidInvoice;
+                Logger.Error('Failed to query/update invoice: ' + invoiceId + ' Error: ' + e.getMessage());
             }
         }
         Logger.saveLog();
@@ -47,7 +47,6 @@ global without sharing class StripeWebService {
 
 
     /** Checks the Stripe-Signature timestamp and HMAC against the configured org webhook secret. */
-    @TestVisible
         private static Boolean isValid(RestRequest request){
             String stripeSignature = request.headers.get('Stripe-Signature');
             Stripe_Webhook_Settings__c secretObject = Stripe_Webhook_Settings__c.getOrgDefaults();

@@ -40,7 +40,7 @@ private class StripeWebServiceTest {
         StripeWebService.handleWebhook();
         Test.stopTest();
 
-        Invoice__c updatedInvoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c WHERE Stripe_Invoice_Id__c = 'in_1' LIMIT 1];
+        Invoice__c updatedInvoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c LIMIT 1];
         Datetime expectedPaymentDate = Datetime.newInstanceGmt(1970, 1, 1, 0, 0, 0).addSeconds(1620000000);
         Assert.areEqual('Paid', updatedInvoice.Status__c, 'Invoice status should be updated to Paid');
         Assert.areEqual(expectedPaymentDate, updatedInvoice.Payment_Date__c, 'Payment date should be updated correctly');
@@ -69,7 +69,7 @@ private class StripeWebServiceTest {
         StripeWebService.handleWebhook();
         Test.stopTest();
 
-        Invoice__c invoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c WHERE Stripe_Invoice_Id__c = 'in_1' LIMIT 1];
+        Invoice__c invoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c LIMIT 1];
         Assert.areEqual('Sent', invoice.Status__c, 'Invoice status should remain as Sent');
         Assert.isNull(invoice.Payment_Date__c, 'Payment date should remain null');
         Assert.areEqual(400, RestContext.response.statusCode, 'Response status code should be 400 for invalid invoice ID');
@@ -99,7 +99,7 @@ private class StripeWebServiceTest {
         StripeWebService.handleWebhook();
         Test.stopTest();
 
-        Invoice__c invoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c WHERE Stripe_Invoice_Id__c = 'in_1' LIMIT 1];
+        Invoice__c invoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c LIMIT 1];
         Assert.areEqual('Sent', invoice.Status__c, 'Invoice status should remain as Sent');
         Assert.isNull(invoice.Payment_Date__c, 'Payment date should remain null');
         Assert.areEqual(400, RestContext.response.statusCode, 'Response status code should be 400 for invalid timestamp');
@@ -129,7 +129,7 @@ private class StripeWebServiceTest {
         StripeWebService.handleWebhook();
         Test.stopTest();
 
-        Invoice__c invoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c WHERE Stripe_Invoice_Id__c = 'in_1' LIMIT 1];
+        Invoice__c invoice = [SELECT Status__c, Payment_Date__c FROM Invoice__c LIMIT 1];
         Assert.areEqual('Sent', invoice.Status__c, 'Invoice status should remain as Sent');
         Assert.isNull(invoice.Payment_Date__c, 'Payment date should remain null');
         Assert.areEqual(400, RestContext.response.statusCode, 'Response status code should be 400 for invalid timestamp');

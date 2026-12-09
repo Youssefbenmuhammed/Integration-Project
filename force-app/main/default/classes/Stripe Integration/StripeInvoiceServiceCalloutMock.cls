@@ -3,14 +3,17 @@ public with sharing class StripeInvoiceServiceCalloutMock implements HttpCallout
     public Integer counter = 0;
     private String failureStage;
 
+    /** Configures successful mock responses for each supported Stripe callout. */
     public StripeInvoiceServiceCalloutMock() {
         this.failureStage = null;
     }
 
+    /** Configures one invoice workflow stage to return a simulated failure. */
     public StripeInvoiceServiceCalloutMock(String failureStage) {
         this.failureStage = failureStage;
     }
 
+    /** Returns a response matching the requested Stripe endpoint and configured failure stage. */
     public HttpResponse respond(HttpRequest request){
         counter++;
         HttpResponse response = new HttpResponse();

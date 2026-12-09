@@ -1,5 +1,6 @@
 public class ContactService {
     
+    /** Queues asynchronous creation of Stripe customers for the supplied contacts. */
     public static void enqueueStripeCustomerCreation(Set<Id> contactIds){
         /*got the setting asyncoptions info from claude because testing kept failing :)
         AsyncOptions options = new AsyncOptions();

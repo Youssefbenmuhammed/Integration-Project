@@ -1,6 +1,7 @@
 @isTest
 public with sharing class StripeCustomerServiceProjTest {
 
+    /** Verifies that inserting a contact creates and saves its Stripe customer ID and sync status. */
     @isTest
     static void testCreateStripeCustomer() {
 

@@ -2,6 +2,7 @@
 private with sharing class StripeQueueableTest {
     
     @isTest
+    /** Verifies a small contact insert creates Stripe customer IDs. */
     static void testStripeCustomerCreation(){
         
         Test.setMock(HttpCalloutMock.class, new StripeCustomerServiceProjMock());
@@ -27,6 +28,7 @@ private with sharing class StripeQueueableTest {
     }
     
     @isTest
+    /** Verifies bulk contact creation saves successful sync statuses without errors. */
     static void testStripeBulkCustomerCreation(){
         
         Test.setMock(HttpCalloutMock.class, new StripeCustomerServiceProjMock());
@@ -50,6 +52,7 @@ private with sharing class StripeQueueableTest {
     }
     
     @isTest
+    /** Verifies contacts without email are skipped and do not receive Stripe customer IDs. */
     static void testCreateCustomerWithoutEmail(){
         
         Test.setMock(HttpCalloutMock.class, new StripeCustomerServiceProjMock());
@@ -72,6 +75,7 @@ private with sharing class StripeQueueableTest {
     }
     
     @isTest
+    /** Verifies contacts already carrying Stripe customer IDs are not queued for creation. */
     static void testCreateDuplicateCustomer(){
         
         Test.setMock(HttpCalloutMock.class, new StripeCustomerServiceProjMock());
@@ -91,6 +95,7 @@ private with sharing class StripeQueueableTest {
     }
 
     @isTest
+    /** Verifies contacts with existing IDs, valid email, and missing email follow their respective paths. */
     static void testCreateCustomerMultipleScenarios(){
         
         Test.setMock(HttpCalloutMock.class, new StripeCustomerServiceProjMock());

@@ -2,12 +2,14 @@
 private class StripeInvoiceCreationQueueableTest {
     
     @TestSetup
+    /** Creates shared training and Stripe-linked contact records for invoice workflow tests. */
     static void setupData() {
         Training__c training = new Training__c(Name = 'Test Training');
         Contact con = new Contact(LastName = 'Test Customer',Stripe_Customer_Id__c = 'cus_test123');
         insert training;
         insert con;
     }
+    /** Verifies the complete invoice, invoice-item, and hosted payment-link workflow. */
     @isTest
     static void testInvoiceCreationFullCycle(){
         String invoiceId = 'in_mock1231';
@@ -27,6 +29,7 @@ private class StripeInvoiceCreationQueueableTest {
         Assert.isTrue(updatedInvoice.Invoice_Item_Created__c, 'Invoice Item should be created');
     }
 
+    /** Verifies that a bulk insert is fully processed through the invoice workflow. */
     @isTest
     static void testInvoiceCreationFullCycleBULK(){
         Test.setMock(HttpCalloutMock.class, new StripeInvoiceServiceCalloutMock());
@@ -52,6 +55,7 @@ private class StripeInvoiceCreationQueueableTest {
         }
     }
 
+    /** Verifies invoices linked to contacts without Stripe IDs are left unprocessed. */
     @isTest
     static void testInvoiceSkippedWithoutStripeCustomerId(){
         Training__c training = [SELECT Id FROM Training__c LIMIT 1];
@@ -73,6 +77,7 @@ private class StripeInvoiceCreationQueueableTest {
         Assert.isNull(updatedInvoice.Stripe_Sync_Error__c, 'No sync error should be recorded');
     }
 
+    /** Verifies invoice-creation errors mark the Salesforce invoice as failed. */
     @isTest
     static void testInvoiceCreationFailure(){
 
@@ -94,6 +99,7 @@ private class StripeInvoiceCreationQueueableTest {
         Assert.isTrue(updatedInvoice.Stripe_Sync_Error__c.contains('Mock invoice creation failure'),'Creation failure should be recorded');
     }
 
+    /** Verifies an invoice-item error is recorded and prevents invoice finalization. */
     @isTest
     static void testInvoiceItemCreationFailure(){
         Test.setMock(HttpCalloutMock.class, new StripeInvoiceServiceCalloutMock('invoiceItem'));
@@ -113,6 +119,7 @@ private class StripeInvoiceCreationQueueableTest {
         Assert.isTrue(updatedInvoice.Stripe_Sync_Error__c.contains('Mock invoice item failure'),'Invoice item failure should be recorded');
     }
 
+    /** Verifies a finalization error is recorded without erasing earlier successful steps. */
     @isTest
     static void testInvoiceFinalizationFailure(){
 
@@ -133,6 +140,7 @@ private class StripeInvoiceCreationQueueableTest {
         Assert.isTrue(updatedInvoice.Stripe_Sync_Error__c.contains('Mock invoice finalization failure'),'Finalization failure should be recorded');
     }
 
+    /** Verifies chained queueable jobs process a set larger than one 30-invoice batch. */
     @isTest
     static void testQueueableChainsAtThirtyInvoices(){
         Test.setMock(HttpCalloutMock.class, new StripeInvoiceServiceCalloutMock());
@@ -156,6 +164,7 @@ private class StripeInvoiceCreationQueueableTest {
         }
     }
 
+    /** Verifies valid invoices process while invoices without Stripe customers remain unchanged. */
     @isTest
     static void testMixedSuccessAndMissingCustomerScenarios(){
 

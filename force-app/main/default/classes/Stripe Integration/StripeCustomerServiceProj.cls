@@ -1,5 +1,6 @@
 public with sharing class StripeCustomerServiceProj {
 
+    /** Creates a Stripe customer through the configured named credential and returns its ID. */
     public String createStripeCustomer(String name, String email){
 
         String encodedBody = 'name=' + EncodingUtil.urlEncode(name, 'UTF-8') + '&email=' + EncodingUtil.urlEncode(email, 'UTF-8');

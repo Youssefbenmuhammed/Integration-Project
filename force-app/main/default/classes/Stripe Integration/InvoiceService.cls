@@ -1,5 +1,6 @@
 public with sharing class InvoiceService {
 
+    /** Queues Stripe invoice creation for newly inserted invoices that lack a Stripe invoice ID. */
     public static void enqueueInvoicesCreation(List<Invoice__c> newInvoices){
         Set<Id> invoiceIds = new Set<Id>();
         for(Invoice__c inv : newInvoices){

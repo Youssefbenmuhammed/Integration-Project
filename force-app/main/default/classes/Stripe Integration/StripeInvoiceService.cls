@@ -1,6 +1,7 @@
 public with sharing class StripeInvoiceService {
     
     
+    /** Creates a Stripe invoice for a customer and returns the Stripe invoice ID. */
     public String createStripeInvoice(String customerId){
         
         String encodedBody = 'customer=' + EncodingUtil.urlEncode(customerId, 'UTF-8');
@@ -25,6 +26,7 @@ public with sharing class StripeInvoiceService {
         return invoiceId;
     }
     
+    /** Adds an amount, converted to minor currency units, as an item on a Stripe invoice. */
     public String createStripeInvoiceItem(String customerId, String invoiceId, Decimal invoiceAmount){
         
         String stripeCurrency = 'aed';
@@ -52,6 +54,7 @@ public with sharing class StripeInvoiceService {
         return invoiceItemId;
     }
     
+    /** Finalizes a Stripe invoice and returns its hosted payment URL. */
     public String finalizeInvoice(String invoiceId){
         
         HttpRequest request = new HttpRequest();

@@ -1,7 +1,9 @@
 public with sharing class ContactTriggerHandler {
 
+    /** Lets tests suppress the after-insert Stripe sync when creating fixture contacts. */
     public static Boolean bypassTrigger = false;
 
+    /** Queues contacts that do not yet have a Stripe customer ID, unless trigger work is bypassed. */
     public static void afterInsertHandler(List<Contact> newRecords){
         if(bypassTrigger){
             return;

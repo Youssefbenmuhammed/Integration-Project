@@ -1,12 +1,15 @@
 public with sharing class StripeInvoiceCreationQueueable implements Queueable, Database.AllowsCallouts{
     
     private Set<Id> invoiceIds;
+    /** Maximum number of invoice records processed by one queueable execution. */
     private static final Integer CHUNK_SIZE = 30;
     
+    /** Stores the invoice IDs that this asynchronous job should process. */
     public StripeInvoiceCreationQueueable(Set<Id> invoiceIds){
         this.invoiceIds = invoiceIds;
     }
     
+    /** Processes one batch of invoices, performs the Stripe callouts, saves results, and chains leftovers. */
     public void execute(QueueableContext context) {
         Logger.debug('Depth: ' + AsyncInfo.getCurrentQueueableStackDepth() + ' / Max: ' + AsyncInfo.getMaximumQueueableStackDepth());
         Set<Id> invoicesToProcess = new Set<Id>();
@@ -29,10 +32,12 @@ public with sharing class StripeInvoiceCreationQueueable implements Queueable, D
         Logger.saveLog();
     }
     
+    /** Loads eligible invoices and their Stripe customer IDs for the current batch. */
     private List<Invoice__c> queryInvoices(Set<Id> invoicesToProcess){
         return [SELECT Id, Contact__c, Contact__r.Stripe_Customer_Id__c, Invoice_Amount__c, Invoice_Item_Created__c FROM Invoice__c WHERE Id IN :invoicesToProcess AND Contact__r.Stripe_Customer_Id__c != null];
     }
     
+    /** Creates a Stripe invoice for each eligible Salesforce invoice and records success or failure. */
     private void invokeInvoiceCreation(List<Invoice__c> invoices){
         StripeInvoiceService invoiceCreation = new StripeInvoiceService();
         
@@ -48,6 +53,7 @@ public with sharing class StripeInvoiceCreationQueueable implements Queueable, D
         }
     }
     
+    /** Creates an invoice item for each successfully created Stripe invoice. */
     private void invokeInvoiceItemCreation(List<Invoice__c> invoices){
         StripeInvoiceService invoiceItemCreation = new StripeInvoiceService();
         
@@ -64,6 +70,7 @@ public with sharing class StripeInvoiceCreationQueueable implements Queueable, D
         }
     }
     
+    /** Finalizes invoices whose Stripe invoice and invoice item were created successfully. */
     private void InvokefinalizeInvoices(List<Invoice__c> invoices){
         StripeInvoiceService finalization = new StripeInvoiceService();
         
@@ -80,6 +87,7 @@ public with sharing class StripeInvoiceCreationQueueable implements Queueable, D
         }
     }
     
+    /** Saves per-invoice outcomes and logs individual records that fail to update. */
     private void updateInvoices(List<Invoice__c> invoices){
         Database.SaveResult[] results = Database.update(invoices, false);
         for(Integer i = 0; i < results.size(); i++){
